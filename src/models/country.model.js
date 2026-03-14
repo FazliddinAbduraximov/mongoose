@@ -7,8 +7,14 @@ const CountrySchema = new Schema({
     language:{type:String},
     valuta:{type:String},
     nationality:{type:String},
-    population:{type:Number}
-},{timestamps:true});
+    population:{type:Number},
+},{timestamps:true, toJSON:{virtuals:true}, toObject:{virtuals:true}});
+
+CountrySchema.virtual('cities',{
+    ref:'City',
+    localField:'_id',
+    foreignField:'countryId',
+})
 
 const Country=model('Country',CountrySchema);
 

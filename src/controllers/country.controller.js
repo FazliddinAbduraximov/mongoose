@@ -5,7 +5,6 @@ export class CountryController {
     async createCountry(req, res) {
         try {
             const exists = await countryModel.findOne({ name: req.body?.name });
-            console.log(exists)
             if (exists) {
                 return res.status(409).json({
                     statusCode: 409,
@@ -28,7 +27,7 @@ export class CountryController {
 
     async getAllCountry(req, res) {
         try {
-            const countries = await countryModel.find();
+            const countries = await countryModel.find().populate('cities');
             return res.status(200).json({
                 statusCode: 200,
                 message: 'Success',
@@ -51,18 +50,18 @@ export class CountryController {
                     message: 'Invalid objectId'
                 })
             }
-            const country=await countryModel.findById(id);
-            if(!country){
+            const country = await countryModel.findById(id).populate('cities');
+            if (!country) {
                 return res.status(404).json({
                     statusCode: 404,
                     message: 'Country not found'
                 })
             }
             return res.status(200).json({
-                    statusCode: 200,
-                    message: 'Success',
-                    data:country
-                })
+                statusCode: 200,
+                message: 'Success',
+                data: country
+            })
         } catch (error) {
             return res.status(500).json({
                 statusCode: 500,
@@ -80,19 +79,19 @@ export class CountryController {
                     message: 'Invalid objectId'
                 })
             }
-            const country=await countryModel.findById(id);
-            if(!country){
+            const country = await countryModel.findById(id);
+            if (!country) {
                 return res.status(404).json({
                     statusCode: 404,
                     message: 'Country not found'
                 })
             }
-            const updata= await countryModel.findByIdAndUpdate(id, req.body, {new:true});
+            const updata = await countryModel.findByIdAndUpdate(id, req.body, { new: true }).populate('cities');
             return res.status(200).json({
-                    statusCode: 200,
-                    message: 'Success',
-                    data:updata
-                })
+                statusCode: 200,
+                message: 'Success',
+                data: updata
+            })
         } catch (error) {
             return res.status(500).json({
                 statusCode: 500,
@@ -110,8 +109,8 @@ export class CountryController {
                     message: 'Invalid objectId'
                 })
             }
-            const country=await countryModel.findById(id);
-            if(!country){
+            const country = await countryModel.findById(id);
+            if (!country) {
                 return res.status(404).json({
                     statusCode: 404,
                     message: 'Country not found'
@@ -119,10 +118,10 @@ export class CountryController {
             }
             await countryModel.findByIdAndDelete(id)
             return res.status(200).json({
-                    statusCode: 200,
-                    message: 'Success',
-                    data:{}
-                })
+                statusCode: 200,
+                message: 'Success',
+                data: {}
+            })
         } catch (error) {
             return res.status(500).json({
                 statusCode: 500,

@@ -2,6 +2,7 @@ import express from "express";
 import { config } from "dotenv";
 import { connectDb } from "./db/index.js";
 import countreRouter from "./routes/country.route.js"
+import cityRouter from './routes/city.route.js'
 config();
 
 const app=express()
@@ -9,7 +10,8 @@ const app=express()
 app.use(express.json())
 await connectDb();
 
-app.use("/country",countreRouter)
+app.use("/country",countreRouter);
+app.use('/city', cityRouter)
 app.use((req,res)=>{
     res.status(404).json({
         statusCode:404,
